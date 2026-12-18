@@ -537,11 +537,9 @@
   });
 
   function showGuide(title) {
-    alert(
-      title + "\n\nএই গাইডটি বর্তমানে ডেমো পর্যায়ে রয়েছে। " +
-      "যাচাইকৃত তথ্য যোগ করার কাজ চলছে।"
-    );
-  }
+  window.location.href =
+    "guide.html?title=" + encodeURIComponent(title);
+}
 
   function suggestGuide() {
     const subject = prompt("আপনি কোন বিষয়ে তথ্য চান?");
