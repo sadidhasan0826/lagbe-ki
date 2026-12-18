@@ -6,6 +6,8 @@ window.LAGBE_GUIDES = [
     category: "education",
     categoryName: "Education",
     description: "বিশ্ববিদ্যালয়ে ভর্তি পরীক্ষার প্রস্তুতি সম্পর্কে প্রাথমিক নির্দেশনা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "university admission varsity public university ভর্তি বিশ্ববিদ্যালয়",
     intro: "বিশ্ববিদ্যালয়ে ভর্তির যাত্রা শুরু করার আগে পরিকল্পনা ও সঠিক তথ্য সংগ্রহ করা গুরুত্বপূর্ণ।",
     steps: [
@@ -30,6 +32,8 @@ window.LAGBE_GUIDES = [
     category: "education",
     categoryName: "Education",
     description: "পরিকল্পিতভাবে HSC পরীক্ষার প্রস্তুতি নেওয়ার প্রাথমিক নির্দেশনা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "hsc exam college board examination preparation এইচএসসি",
     intro: "HSC পরীক্ষায় ভালো প্রস্তুতির জন্য সিলেবাস বোঝা, অনুশীলন ও পুনরাবৃত্তি প্রয়োজন।",
     steps: [
@@ -54,6 +58,8 @@ window.LAGBE_GUIDES = [
     category: "opportunities",
     categoryName: "Scholarships",
     description: "বিদেশে উচ্চশিক্ষার বৃত্তি খোঁজা ও আবেদন সম্পর্কে প্রাথমিক ধারণা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "scholarship abroad europe masters bachelors বিদেশ বৃত্তি",
     intro: "বিদেশে উচ্চশিক্ষার জন্য বিভিন্ন বিশ্ববিদ্যালয় ও প্রতিষ্ঠানের বৃত্তির সুযোগ রয়েছে।",
     steps: [
@@ -79,6 +85,8 @@ window.LAGBE_GUIDES = [
     category: "jobs",
     categoryName: "Jobs",
     description: "চাকরির আবেদন ও CV প্রস্তুতির প্রাথমিক নির্দেশনা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "job career cv resume employment চাকরি আবেদন",
     intro: "চাকরির জন্য আবেদন করার আগে পদের যোগ্যতা ও প্রয়োজনীয় তথ্য ভালোভাবে বুঝে নেওয়া উচিত।",
     steps: [
@@ -103,6 +111,8 @@ window.LAGBE_GUIDES = [
     category: "documents",
     categoryName: "Documents",
     description: "ই-পাসপোর্টের আবেদন সম্পর্কে প্রাথমিক ধারণা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "passport e passport bangladesh পাসপোর্ট",
     intro: "পাসপোর্টের আবেদন করার আগে সরকারি নির্দেশনা ও প্রয়োজনীয় কাগজপত্র যাচাই করা জরুরি।",
     steps: [
@@ -132,6 +142,8 @@ window.LAGBE_GUIDES = [
     category: "opportunities",
     categoryName: "Opportunities",
     description: "শিক্ষার্থীদের বিভিন্ন শিক্ষামূলক ও উন্নয়নমূলক সুযোগ খোঁজার উপায়।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "student opportunities programs competition training শিক্ষার্থী",
     intro: "শিক্ষার্থীরা পড়াশোনার পাশাপাশি বিভিন্ন প্রতিযোগিতা, প্রশিক্ষণ ও শিক্ষামূলক কর্মসূচিতে অংশ নিতে পারে।",
     steps: [
@@ -156,6 +168,8 @@ window.LAGBE_GUIDES = [
     category: "education",
     categoryName: "Education",
     description: "বিদেশে উচ্চশিক্ষার পরিকল্পনা তৈরির প্রাথমিক নির্দেশনা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "study abroad international education foreign university",
     intro: "বিদেশে পড়াশোনার জন্য দেশ, বিষয়, বিশ্ববিদ্যালয় ও অর্থায়ন সম্পর্কে আগে থেকেই গবেষণা করা প্রয়োজন।",
     steps: [
@@ -181,6 +195,8 @@ window.LAGBE_GUIDES = [
     category: "education",
     categoryName: "Education",
     description: "ইংরেজি Vocabulary, Grammar, Reading ও Speaking অনুশীলনের পরিকল্পনা।",
+    verificationStatus: "not-verified",
+lastReviewed: null,
     keywords: "english language learning vocabulary grammar speaking ইংরেজি",
     intro: "ইংরেজি শেখার জন্য নিয়মিত অনুশীলন এবং চারটি ভাষাগত দক্ষতার উন্নয়ন প্রয়োজন।",
     steps: [
