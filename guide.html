@@ -327,6 +327,27 @@ const statusDescription = currentStatus.description;
 
     document.title = guide.title + " | LAGBE KI?";
 
+    
+const reportGuideNames = {
+  "university-admission": "University Admission",
+  "hsc-preparation": "HSC Preparation",
+  "scholarship-guide": "Scholarship Guide",
+  "job-application": "Job Application",
+  "passport-guide": "Passport Guide",
+  "student-opportunities": "Student Opportunities",
+  "study-abroad": "Study Abroad",
+  "learning-english": "Learning English"
+};
+
+const reportGuideValue =
+  reportGuideNames[guide.id] || "Other";
+
+const reportUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfThGLQIsd7M5AFOfFmK9PCxyl1CbdmTNT_nrg7GJYQ9eZs5Q/viewform" +
+  "?usp=pp_url&entry.372049351=" +
+  encodeURIComponent(reportGuideValue);
+
+
     content.innerHTML = `
       <article class="guide-card">
 
