@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide | Lagbe Ki?</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f9faf6;color:#18352a;font-family:'Hind Siliguri',sans-serif}
+main{max-width:760px;margin:55px auto;padding:20px}
+a{color:#176b4a;text-decoration:none}
+nav{padding:20px 5%;border-bottom:1px solid #e6eae3}
+.logo{font-weight:700;font-size:22px}
+.tag{display:inline-block;background:#e8f2eb;color:#176b4a;padding:5px 13px;border-radius:20px;font-size:13px}
+h1{font-size:34px;line-height:1.4;margin:20px 0}
+p{line-height:1.9;color:#64746a}
+.card{background:white;border:1px solid #e6eae3;border-radius:14px;padding:22px;margin:18px 0}
+h2{font-size:21px}
+li{padding:7px 0;line-height:1.7}
+.notice{background:#fff7e5;padding:15px;border-radius:10px;color:#795d20;font-size:14px}
+button{background:#176b4a;color:white;border:0;padding:11px 20px;border-radius:8px;font:inherit;cursor:pointer}
+textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit}
+</style>
+</head>
+<body>
+
+<nav>
+<a class="logo" href="index.html">Lagbe Ki?</a>
+</nav>
+
+<main>
+<a href="index.html">← হোমপেজে ফিরে যান</a>
+
+<div style="margin-top:35px">
+<span class="tag" id="category">Guide</span>
+<h1 id="title">Guide title</h1>
+<p id="intro"></p>
+</div>
+
+<div class="notice">
+⚠️ এই পৃষ্ঠাটি বর্তমানে ডেমো পর্যায়ে রয়েছে।
+তথ্য যাচাই না হওয়া পর্যন্ত এটিকে নির্দেশিকা হিসেবে ব্যবহার করবেন না।
+</div>
+
+<div class="card">
+<h2>এই গাইড সম্পর্কে</h2>
+<p id="description"></p>
+</div>
+
+<div class="card">
+<h2>কী কী জানা প্রয়োজন?</h2>
+<ol id="steps"></ol>
+</div>
+
+<div class="card">
+<h2>প্রয়োজনীয় তথ্যসূত্র</h2>
+<p>যাচাইকৃত সরকারি ও প্রাসঙ্গিক উৎস যোগ করার কাজ চলছে।</p>
+<p>Last verified: Not yet verified</p>
+</div>
+
+<div class="card">
+<h2>আপনার মতামত দিন</h2>
+<p>এই গাইডটি আপনার কাছে কেমন লাগল?</p>
+<textarea id="feedback" rows="3" placeholder="আপনার মতামত লিখুন..."></textarea>
+<br><br>
+<button onclick="sendFeedback()">মতামত জমা দিন</button>
+</div>
+</main>
+
+<script>
+const data = {
+"বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি": {
+category:"Education",
+intro:"বিশ্ববিদ্যালয়ে ভর্তির প্রস্তুতি সম্পর্কে প্রাথমিক ধারণা।",
+description:"ভর্তি প্রস্তুতির আগে লক্ষ্য, যোগ্যতা ও সংশ্লিষ্ট বিশ্ববিদ্যালয়ের নিয়ম সম্পর্কে জানতে হবে।",
+steps:[
+"পছন্দের বিশ্ববিদ্যালয় ও বিষয় নির্বাচন করুন।",
+"সর্বশেষ ভর্তি বিজ্ঞপ্তি সংগ্রহ করুন।",
+"যোগ্যতা ও আবেদনের শর্ত যাচাই করুন।",
+"ভর্তি পরীক্ষার সিলেবাস সংগ্রহ করুন।",
+"আবেদনের সময়সীমা ও নিয়ম যাচাই করুন।"
+]
+},
+"HSC পরীক্ষার প্রস্তুতি": {
+category:"Education",
+intro:"HSC পরীক্ষার প্রস্তুতি পরিকল্পনা করার প্রাথমিক নির্দেশনা।",
+description:"সিলেবাস বুঝে পড়াশোনা, অনুশীলন এবং নিয়মিত পুনরাবৃত্তি গুরুত্বপূর্ণ।",
+steps:[
+"নিজের সিলেবাস সংগ্রহ করুন।",
+"বিষয়ভিত্তিক পড়ার পরিকল্পনা তৈরি করুন।",
+"বোর্ড প্রশ্ন অনুশীলন করুন।",
+"দুর্বল বিষয়গুলো পুনরায় পড়ুন।",
+"নিয়মিত নিজের প্রস্তুতি যাচাই করুন।"
+]
+}
+};
+
+const params = new URLSearchParams(location.search);
+const title = params.get("title") || "";
+const guide = data[title];
+
+if(guide){
+ document.title = title + " | Lagbe Ki?";
+ document.getElementById("title").textContent = title;
+ document.getElementById("category").textContent = guide.category;
+ document.getElementById("intro").textContent = guide.intro;
+ document.getElementById("description").textContent = guide.description;
+ guide.steps.forEach(step=>{
+  const li=document.createElement("li");
+  li.textContent=step;
+  document.getElementById("steps").appendChild(li);
+ });
+}else{
+ document.getElementById("title").textContent="গাইড পাওয়া যায়নি";
+ document.getElementById("intro").textContent="এই গাইডটি এখনো তৈরি করা হয়নি।";
+ document.getElementById("description").textContent="হোমপেজে ফিরে অন্য গাইড দেখুন।";
+}
+function sendFeedback(){
+ const value=document.getElementById("feedback").value.trim();
+ if(!value){alert("আপনার মতামত লিখুন।");return;}
+ alert("ধন্যবাদ! ফিডব্যাকটি আপাতত ডেমো হিসেবে গ্রহণ করা হয়েছে।");
+}
+</script>
+</body>
+</html>
