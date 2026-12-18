@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f9faf6">
+  <title>Lagbe Ki? — প্রয়োজনীয় তথ্য এক জায়গায়</title>
+  <meta name="description" content="বাংলাদেশের শিক্ষা, ভর্তি, বৃত্তি ও প্রয়োজনীয় তথ্য খুঁজুন এক জায়গায়।">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #176b4a;
+      --dark: #18352a;
+      --bg: #f9faf6;
+      --muted: #738078;
+      --border: #e6eae3;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--dark);
+      font-family: 'Hind Siliguri', sans-serif;
+      line-height: 1.6;
+    }
+
+    button, input { font: inherit; }
+
+    button { cursor: pointer; }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: rgba(249,250,246,.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Inter', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--dark); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .hero {
+      padding: 85px 0 65px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--green);
+      background: #e8f2eb;
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 13px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 6vw, 54px);
+      line-height: 1.35;
+      max-width: 750px;
+      margin: auto;
+      font-weight: 700;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero p {
+      color: var(--muted);
+      margin: 17px auto 30px;
+      max-width: 550px;
+      font-size: 17px;
+    }
+
+    .search-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 7px;
+      display: flex;
+      max-width: 620px;
+      margin: auto;
+      box-shadow: 0 8px 30px rgba(20,50,30,.06);
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      outline: none;
+      padding: 12px;
+      background: transparent;
+      color: var(--dark);
+      font-size: 15px;
+    }
+
+    .search-box button {
+      background: var(--green);
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 0 22px;
+    }
+
+    section { padding: 42px 0; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-heading h2 { font-size: 25px; }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .category {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 23px 16px;
+      text-align: left;
+      transition: .2s;
+    }
+
+    .category:hover, .category.active {
+      border-color: var(--green);
+      transform: translateY(-3px);
+      background: #f0f6f0;
+    }
+
+    .category .emoji {
+      font-size: 27px;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .category h3 { font-size: 17px; }
+
+    .category p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .guides {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .guide {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guide-tag {
+      background: #e8f2eb;
+      color: var(--green);
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+
+    .guide h3 { font-size: 19px; }
+
+    .guide p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .guide button {
+      border: none;
+      background: none;
+      color: var(--green);
+      text-align: left;
+      font-weight: 600;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .demo-note {
+      margin-top: 22px;
+      padding: 13px 16px;
+      background: #fff8e8;
+      border: 1px solid #f0e3bf;
+      border-radius: 10px;
+      color: #755b20;
+      font-size: 13px;
+    }
+
+    .empty {
+      display: none;
+      padding: 35px;
+      text-align: center;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .cta {
+      background: #eaf2eb;
+      border-radius: 18px;
+      padding: 35px;
+      text-align: center;
+      margin: 40px auto;
+    }
+
+    .cta h2 { font-size: 24px; }
+
+    .cta p {
+      color: var(--muted);
+      margin: 8px 0 18px;
+    }
+
+    .cta button {
+      border: none;
+      background: var(--green);
+      color: white;
+      padding: 11px 23px;
+      border-radius: 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    @media(max-width: 700px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: 12px; }
+      .hero { padding: 60px 0 40px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .guides { grid-template-columns: 1fr; }
+      .section-heading h2 { font-size: 21px; }
+    }
+
+    @media(max-width: 380px) {
+      .nav-links a:nth-child(2) { display: none; }
+      .search-box button { padding: 0 12px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#">Lagbe<span> Ki?</span></a>
+      <div class="nav-links">
+        <a href="#categories">বিভাগ</a>
+        <a href="#guides">গাইড</a>
+        <a href="#about">আমাদের সম্পর্কে</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <div class="container">
+    <section class="hero">
+      <span class="eyebrow">বাংলাদেশের জন্য তৈরি 🇧🇩</span>
+
+      <h1>
+        যা জানতে চান,<br>
+        <span>এখান থেকেই শুরু করুন।</span>
+      </h1>
+
+      <p>
+        শিক্ষা, সুযোগ ও প্রয়োজনীয় তথ্য —
+        সবকিছু খুঁজুন একটি সহজ প্ল্যাটফর্মে।
+      </p>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="কী খুঁজছেন? যেমন: বিশ্ববিদ্যালয় ভর্তি"
+          aria-label="Search guides"
+        >
+        <button onclick="searchGuides()">খুঁজুন →</button>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-heading">
+        <h2>কী জানতে চান?</h2>
+        <p>আপনার প্রয়োজনীয় বিভাগ বেছে নিন</p>
+      </div>
+
+      <div class="categories">
+        <button class="category" data-category="education">
+          <span class="emoji">🎓</span>
+          <h3>Education</h3>
+          <p>শিক্ষা ও ভর্তি</p>
+        </button>
+
+        <button class="category" data-category="jobs">
+          <span class="emoji">💼</span>
+          <h3>Jobs</h3>
+          <p>চাকরি ও ক্যারিয়ার</p>
+        </button>
+
+        <button class="category" data-category="documents">
+          <span class="emoji">📄</span>
+          <h3>Documents</h3>
+          <p>কাগজপত্র ও প্রক্রিয়া</p>
+        </button>
+
+        <button class="category" data-category="opportunities">
+          <span class="emoji">🌍</span>
+          <h3>Opportunities</h3>
+          <p>বৃত্তি ও সুযোগ</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="guides">
+      <div class="section-heading">
+        <h2>Explore useful guides</h2>
+        <p id="resultCount">৬টি গাইড</p>
+      </div>
+
+      <div class="guides" id="guideContainer">
+
+        <article class="guide" data-category="education">
+          <span class="guide-tag">Education</span>
+          <h3>বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি</h3>
+          <p>ভর্তি প্রস্তুতি শুরু করার আগে কী কী বিষয় জানা প্রয়োজন?</p>
+          <button onclick="showGuide('বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <article class="guide" data-category="education">
+          <span class="guide-tag">Education</span>
+          <h3>HSC পরীক্ষার প্রস্তুতি</h3>
+          <p>পরিকল্পনা, সিলেবাস এবং কার্যকর পড়াশোনার কৌশল।</p>
+          <button onclick="showGuide('HSC পরীক্ষার প্রস্তুতি')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <article class="guide" data-category="opportunities">
+          <span class="guide-tag">Scholarships</span>
+          <h3>বিদেশে উচ্চশিক্ষার বৃত্তি</h3>
+          <p>স্কলারশিপ খোঁজা ও আবেদন সম্পর্কে প্রাথমিক ধারণা।</p>
+          <button onclick="showGuide('বিদেশে উচ্চশিক্ষার বৃত্তি')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <article class="guide" data-category="jobs">
+          <span class="guide-tag">Career</span>
+          <h3>চাকরির আবেদন প্রস্তুতি</h3>
+          <p>CV তৈরি এবং চাকরির আবেদন সম্পর্কে জানুন।</p>
+          <button onclick="showGuide('চাকরির আবেদন প্রস্তুতি')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <article class="guide" data-category="documents">
+          <span class="guide-tag">Documents</span>
+          <h3>পাসপোর্ট সম্পর্কে জানুন</h3>
+          <p>পাসপোর্টের আবেদন প্রক্রিয়া সম্পর্কে প্রাথমিক ধারণা।</p>
+          <button onclick="showGuide('পাসপোর্ট সম্পর্কে জানুন')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <article class="guide" data-category="opportunities">
+          <span class="guide-tag">Opportunities</span>
+          <h3>শিক্ষার্থীদের সুযোগ</h3>
+          <p>শিক্ষার্থীদের জন্য বিভিন্ন সুযোগ খোঁজার উপায়।</p>
+          <button onclick="showGuide('শিক্ষার্থীদের সুযোগ')">
+            বিস্তারিত জানুন →
+          </button>
+        </article>
+
+        <div class="empty" id="emptyMessage">
+          <h3>কোনো গাইড পাওয়া যায়নি।</h3>
+          <p>অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন।</p>
+        </div>
+
+      </div>
+
+      <div class="demo-note">
+        ⚠️ এই গাইডগুলো আপাতত ডেমো কনটেন্ট।
+        এগুলোকে যাচাইকৃত তথ্য হিসেবে ব্যবহার করবেন না।
+        প্রকৃত তথ্য যোগ করার আগে সরকারি ও প্রাসঙ্গিক
+        মূল উৎস যাচাই করা হবে।
+      </div>
+    </section>
+
+    <section class="cta" id="about">
+      <h2>আপনার কী জানা প্রয়োজন?</h2>
+      <p>আপনার প্রয়োজনীয় তথ্য খুঁজে পেতে আমাদের সাহায্য করুন।</p>
+      <button onclick="suggestGuide()">একটি বিষয় প্রস্তাব করুন</button>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <strong>Lagbe Ki? © 2026</strong>
+    <span>Built for Bangladesh 🇧🇩</span>
+  </div>
+</footer>
+
+<script>
+  const searchInput = document.getElementById("searchInput");
+  const guides = [...document.querySelectorAll(".guide")];
+  const categories = document.querySelectorAll(".category");
+  const emptyMessage = document.getElementById("emptyMessage");
+  const resultCount = document.getElementById("resultCount");
+
+  let activeCategory = "all";
+
+  function filterGuides() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+
+    guides.forEach(guide => {
+      const matchesText = guide.innerText.toLowerCase().includes(query);
+      const matchesCategory =
+        activeCategory === "all" ||
+        guide.dataset.category === activeCategory;
+
+      const show = matchesText && matchesCategory;
+
+      guide.style.display = show ? "flex" : "none";
+
+      if (show) visible++;
+    });
+
+    emptyMessage.style.display = visible ? "none" : "block";
+    resultCount.textContent = visible + "টি গাইড পাওয়া গেছে";
+  }
+
+  function searchGuides() {
+    activeCategory = "all";
+
+    categories.forEach(button =>
+      button.classList.remove("active")
+    );
+
+    filterGuides();
+
+    document.getElementById("guides").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  searchInput.addEventListener("input", filterGuides);
+
+  categories.forEach(button => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.category;
+
+      categories.forEach(item =>
+        item.classList.toggle("active", item === button)
+      );
+
+      filterGuides();
+
+      document.getElementById("guides").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+  });
+
+  function showGuide(title) {
+    alert(
+      title + "\n\nএই গাইডটি বর্তমানে ডেমো পর্যায়ে রয়েছে। " +
+      "যাচাইকৃত তথ্য যোগ করার কাজ চলছে।"
+    );
+  }
+
+  function suggestGuide() {
+    const subject = prompt("আপনি কোন বিষয়ে তথ্য চান?");
+
+    if (subject && subject.trim()) {
+      alert("ধন্যবাদ! আপনার প্রস্তাব: " + subject);
+    }
+  }
+</script>
+
+</body>
+</html>
