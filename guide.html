@@ -2,156 +2,368 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f9faf6">
-<title>Guide | Lagbe Ki?</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f9faf6;color:#18352a;font-family:'Hind Siliguri',sans-serif}
-nav{padding:18px 5%;border-bottom:1px solid #e6eae3}
-.logo{color:#176b4a;font-weight:700;font-size:22px;text-decoration:none}
-main{max-width:760px;margin:45px auto;padding:20px}
-a{color:#176b4a;text-decoration:none}
-.tag{display:inline-block;background:#e8f2eb;color:#176b4a;padding:5px 13px;border-radius:20px;font-size:13px}
-h1{font-size:34px;line-height:1.4;margin:20px 0}
-p{line-height:1.9;color:#64746a}
-.card{background:white;border:1px solid #e6eae3;border-radius:14px;padding:22px;margin:18px 0}
-h2{font-size:21px}
-li{padding:7px 0;line-height:1.7}
-.notice{background:#fff7e5;padding:15px;border-radius:10px;color:#795d20;font-size:14px}
-.source{display:block;margin:10px 0}
-.related{display:flex;flex-wrap:wrap;gap:10px}
-.related a{background:#e8f2eb;padding:8px 12px;border-radius:8px}
-button{background:#176b4a;color:white;border:0;padding:11px 20px;border-radius:8px;font:inherit;cursor:pointer}
-textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font:inherit}
-@media(max-width:500px){main{margin:20px auto}h1{font-size:28px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#176b4a">
+  <title>Guide | LAGBE KI?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background: #f7f9f6;
+      color: #18352a;
+      line-height: 1.7;
+    }
+
+    a {
+      color: #176b4a;
+      text-decoration: none;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid #e6eae3;
+      padding: 17px 0;
+    }
+
+    .container {
+      width: min(850px, 92%);
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 23px;
+      font-weight: 800;
+      color: #176b4a;
+    }
+
+    .logo span {
+      color: #e5a63b;
+    }
+
+    main {
+      padding: 40px 0 65px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    .guide-card {
+      background: white;
+      border: 1px solid #e6eae3;
+      border-radius: 14px;
+      padding: 28px;
+    }
+
+    .category {
+      display: inline-block;
+      background: #e8f2eb;
+      color: #176b4a;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+
+    .trust-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #fff8e9;
+      border: 1px solid #f1e2bd;
+      border-radius: 10px;
+      padding: 14px;
+      margin: 20px 0;
+      font-size: 14px;
+      color: #80652d;
+    }
+
+    .trust-box.verified {
+      background: #e8f2eb;
+      border-color: #b8d5c1;
+      color: #176b4a;
+    }
+
+    .description {
+      color: #65756b;
+      margin-bottom: 25px;
+    }
+
+    .content-section {
+      margin-top: 30px;
+    }
+
+    .content-section h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .content-section p {
+      color: #53675b;
+    }
+
+    .content-section ol,
+    .content-section ul {
+      padding-left: 22px;
+      color: #53675b;
+    }
+
+    .content-section li {
+      margin-bottom: 10px;
+    }
+
+    .source-link {
+      display: block;
+      margin-top: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .related-link {
+      display: block;
+      padding: 10px 0;
+      border-bottom: 1px solid #e6eae3;
+    }
+
+    .report-box {
+      margin-top: 35px;
+      padding: 18px;
+      border-radius: 10px;
+      background: #f2f6f2;
+    }
+
+    .report-box p {
+      color: #64766b;
+      font-size: 14px;
+      margin: 5px 0 12px;
+    }
+
+    .report-box button {
+      border: none;
+      background: #176b4a;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #18352a;
+      color: #d5e3d9;
+      padding: 25px 0;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .error {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+    }
+
+    @media(max-width: 520px) {
+      .guide-card {
+        padding: 19px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-<a class="logo" href="index.html">Lagbe Ki?</a>
-</nav>
+<header>
+  <div class="container">
+    <a class="logo" href="index.html">LAGBE KI<span>?</span></a>
+  </div>
+</header>
 
-<main>
-<a href="index.html">← হোমপেজে ফিরে যান</a>
+<main class="container">
 
-<div id="content" style="margin-top:35px">
-গাইড লোড হচ্ছে...
-</div>
+  <a class="back-link" href="index.html">← সব গাইডে ফিরে যান</a>
+
+  <div id="guideContent">
+    <p>গাইড লোড হচ্ছে...</p>
+  </div>
+
 </main>
 
+<footer>
+  <div class="container">
+    LAGBE KI? — Making useful information easier to find.
+  </div>
+</footer>
+
 <script src="guides.js"></script>
+
 <script>
-const guides = window.LAGBE_GUIDES || [];
-const params = new URLSearchParams(location.search);
-const id = params.get("id");
-const guide = guides.find(item => item.id === id);
-const content = document.getElementById("content");
+  const content = document.getElementById("guideContent");
 
-if (!guide) {
-  document.title = "Guide not found | Lagbe Ki?";
-  content.innerHTML = `
-    <h1>গাইড পাওয়া যায়নি</h1>
-    <p>এই গাইডটি খুঁজে পাওয়া যাচ্ছে না।</p>
-    <a href="index.html">হোমপেজে ফিরে যান →</a>
-  `;
-} else {
-  document.title = guide.title + " | Lagbe Ki?";
-
-  const steps = guide.steps.map(step =>
-    `<li>${escapeHTML(step)}</li>`
-  ).join("");
-
-  const documents = guide.documents.map(item =>
-    `<li>${escapeHTML(item)}</li>`
-  ).join("");
-
-  const sources = guide.source.length
-    ? guide.source.map(source =>
-        `<a class="source" href="${escapeHTML(source.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(source.name)} ↗</a>`
-      ).join("")
-    : "<p>এই গাইডের জন্য এখনো যাচাইকৃত উৎস যোগ করা হয়নি।</p>";
-
-  const related = guide.related.map(relatedId => {
-    const item = guides.find(g => g.id === relatedId);
-    return item
-      ? `<a href="guide.html?id=${encodeURIComponent(item.id)}">${escapeHTML(item.title)}</a>`
-      : "";
-  }).join("");
-
-  content.innerHTML = `
-    <span class="tag">${escapeHTML(guide.categoryName)}</span>
-    <h1>${escapeHTML(guide.title)}</h1>
-    <p>${escapeHTML(guide.intro)}</p>
-
-    <div class="notice">
-      ⚠️ এই গাইডের তথ্য এখনো সম্পাদকীয়ভাবে সম্পূর্ণ যাচাই করা হয়নি।
-      আবেদন বা গুরুত্বপূর্ণ সিদ্ধান্তের আগে সংশ্লিষ্ট মূল উৎস দেখুন।
-    </div>
-
-    <div class="card">
-      <h2>এই গাইড সম্পর্কে</h2>
-      <p>${escapeHTML(guide.description)}</p>
-    </div>
-
-    <div class="card">
-      <h2>ধাপে ধাপে নির্দেশনা</h2>
-      <ol>${steps}</ol>
-    </div>
-
-    <div class="card">
-      <h2>প্রয়োজনীয় কাগজপত্র</h2>
-      <ul>${documents}</ul>
-      <p>প্রকৃত প্রয়োজনীয়তা সংশ্লিষ্ট প্রতিষ্ঠানের নিয়ম অনুযায়ী পরিবর্তিত হতে পারে।</p>
-    </div>
-
-    <div class="card">
-      <h2>তথ্যসূত্র</h2>
-      ${sources}
-      <p>Last editorial verification: ${escapeHTML(guide.updated)}</p>
-    </div>
-
-    <div class="card">
-      <h2>সম্পর্কিত গাইড</h2>
-      <div class="related">${related || "এখনো কোনো সম্পর্কিত গাইড নেই।"}</div>
-    </div>
-
-    <div class="card">
-      <h2>আপনার মতামত দিন</h2>
-      <p>এই গাইড সম্পর্কে আপনার মতামত লিখুন।</p>
-      <textarea id="feedback" rows="3" placeholder="আপনার মতামত..."></textarea>
-      <br><br>
-      <button onclick="sendFeedback()">মতামত জমা দিন</button>
-      <p id="feedbackMessage"></p>
-    </div>
-  `;
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-function sendFeedback() {
-  const value = document.getElementById("feedback").value.trim();
-  const message = document.getElementById("feedbackMessage");
-
-  if (!value) {
-    message.textContent = "অনুগ্রহ করে মতামত লিখুন।";
-    return;
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
   }
 
-  message.textContent =
-    "ধন্যবাদ! এটি এখনো শুধু ডেমো। মতামত সার্ভারে সংরক্ষিত হয়নি।";
-}
+  function safeURL(value) {
+    try {
+      const url = new URL(value);
+      return ["https:", "http:"].includes(url.protocol)
+        ? url.href
+        : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function renderList(items, ordered = false) {
+    if (!Array.isArray(items) || !items.length) {
+      return "<p>এই অংশের তথ্য এখনো যোগ করা হয়নি।</p>";
+    }
+
+    const tag = ordered ? "ol" : "ul";
+
+    return `<${tag}>${items.map(item =>
+      `<li>${escapeHTML(item)}</li>`
+    ).join("")}</${tag}>`;
+  }
+
+  function renderGuide() {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    const guides = window.LAGBE_GUIDES || [];
+    const guide = guides.find(item => item.id === id);
+
+    if (!guide) {
+      content.innerHTML = `
+        <div class="error">
+          <h2>গাইডটি পাওয়া যায়নি!</h2>
+          <p>লিংকটি ভুল হতে পারে অথবা গাইডটি সরানো হয়েছে।</p>
+          <a href="index.html">হোমপেজে ফিরে যান</a>
+        </div>
+      `;
+      return;
+    }
+
+    const isVerified = guide.verificationStatus === "verified";
+
+    const statusText = isVerified
+      ? "✓ Verified information"
+      : "⚠ Not yet verified";
+
+    const statusDescription = isVerified
+      ? "এই গাইডের তথ্য পর্যালোচনা করে যাচাই করা হয়েছে।"
+      : "এই গাইডের তথ্য এখনো সম্পূর্ণভাবে যাচাই করা হয়নি। প্রয়োজনীয় সিদ্ধান্তের আগে নির্ভরযোগ্য উৎস পরীক্ষা করুন।";
+
+    const source = safeURL(guide.source);
+
+    const relatedGuides = (guide.related || [])
+      .map(relatedId => guides.find(item => item.id === relatedId))
+      .filter(Boolean);
+
+    document.title = guide.title + " | LAGBE KI?";
+
+    content.innerHTML = `
+      <article class="guide-card">
+
+        <span class="category">
+          ${escapeHTML(guide.categoryName || "General")}
+        </span>
+
+        <h1>${escapeHTML(guide.title)}</h1>
+
+        <div class="trust-box ${isVerified ? "verified" : ""}">
+          <strong>${statusText}</strong>
+          <span>${statusDescription}</span>
+          <small>
+            Last reviewed:
+            ${guide.lastReviewed
+              ? escapeHTML(guide.lastReviewed)
+              : "Not recorded"}
+          </small>
+        </div>
+
+        <p class="description">
+          ${escapeHTML(guide.description)}
+        </p>
+
+        <section class="content-section">
+          <h2>ভূমিকা</h2>
+          <p>${escapeHTML(guide.intro || "এই অংশের তথ্য এখনো যোগ করা হয়নি।")}</p>
+        </section>
+
+        <section class="content-section">
+          <h2>ধাপে ধাপে নির্দেশনা</h2>
+          ${renderList(guide.steps, true)}
+        </section>
+
+        <section class="content-section">
+          <h2>প্রয়োজনীয় ডকুমেন্ট</h2>
+          ${renderList(guide.documents)}
+        </section>
+
+        <section class="content-section">
+          <h2>বিশ্বস্ত তথ্যসূত্র</h2>
+          ${
+            source
+              ? `<a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer">মূল তথ্যসূত্র দেখুন ↗</a>`
+              : "<p>তথ্যসূত্র এখনো যোগ করা হয়নি।</p>"
+          }
+        </section>
+
+        ${
+          relatedGuides.length
+            ? `<section class="content-section">
+                <h2>সম্পর্কিত গাইড</h2>
+                ${relatedGuides.map(item => `
+                  <a class="related-link"
+                    href="guide.html?id=${encodeURIComponent(item.id)}">
+                    ${escapeHTML(item.title)} →
+                  </a>
+                `).join("")}
+              </section>`
+            : ""
+        }
+
+        <div class="report-box">
+          <strong>এই গাইডে কোনো ভুল পেয়েছেন?</strong>
+          <p>আমাদের জানান। আপনার মতামত তথ্যের মান উন্নত করতে সাহায্য করবে।</p>
+          <button type="button" id="reportButton">
+            ভুল তথ্য রিপোর্ট করুন
+          </button>
+          <p id="reportMessage" aria-live="polite"></p>
+        </div>
+
+      </article>
+    `;
+
+    document.getElementById("reportButton").addEventListener("click", () => {
+      const reportMessage = document.getElementById("reportMessage");
+      reportMessage.textContent =
+        "রিপোর্ট জমা দেওয়ার ব্যবস্থা এখনো তৈরি হয়নি।";
+    });
+  }
+
+  renderGuide();
 </script>
+
 </body>
 </html>
