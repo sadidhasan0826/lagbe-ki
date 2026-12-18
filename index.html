@@ -1,125 +1,122 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f9faf6">
-  <title>Lagbe Ki? — প্রয়োজনীয় তথ্য এক জায়গায়</title>
-  <meta name="description" content="বাংলাদেশের শিক্ষা, ভর্তি, বৃত্তি ও প্রয়োজনীয় তথ্য খুঁজুন এক জায়গায়।">
+  <meta name="theme-color" content="#176b4a">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>LAGBE KI? — Find What You Need</title>
+
+  <meta name="description" content="বাংলাদেশের মানুষের প্রয়োজনীয় তথ্য, গাইড ও দরকারি রিসোর্স খুঁজে নিন সহজেই।">
 
   <style>
-    :root {
-      --green: #176b4a;
-      --dark: #18352a;
-      --bg: #f9faf6;
-      --muted: #738078;
-      --border: #e6eae3;
-      --white: #ffffff;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      background: var(--bg);
-      color: var(--dark);
-      font-family: 'Hind Siliguri', sans-serif;
+      font-family: Arial, "Noto Sans Bengali", sans-serif;
+      background: #f7f9f6;
+      color: #18352a;
       line-height: 1.6;
     }
 
-    button, input { font: inherit; }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
 
-    button { cursor: pointer; }
+    button, input {
+      font: inherit;
+    }
 
     .container {
-      width: min(1100px, 90%);
+      width: min(1100px, 92%);
       margin: auto;
     }
 
+    /* Header */
+
     header {
-      background: rgba(249,250,246,.95);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      background: #ffffff;
+      border-bottom: 1px solid #e6eae3;
+      padding: 17px 0;
     }
 
-    nav {
-      min-height: 72px;
+    .navbar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 15px;
     }
 
     .logo {
-      font-family: 'Inter', sans-serif;
-      font-size: 23px;
+      font-size: 25px;
       font-weight: 800;
-      color: var(--green);
-      text-decoration: none;
+      color: #176b4a;
+      letter-spacing: -1px;
     }
 
-    .logo span { color: var(--dark); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 25px;
+    .logo span {
+      color: #e5a63b;
     }
 
-    .nav-links a {
-      color: var(--dark);
-      text-decoration: none;
-      font-size: 15px;
+    .nav-text {
+      font-size: 13px;
+      color: #68776e;
     }
 
-    .nav-links a:hover { color: var(--green); }
+    /* Hero */
 
     .hero {
-      padding: 85px 0 65px;
       text-align: center;
+      padding: 75px 15px 55px;
+      background: #eaf3ec;
     }
 
-    .eyebrow {
+    .hero-label {
       display: inline-block;
-      color: var(--green);
-      background: #e8f2eb;
+      background: #d6e9dc;
+      color: #176b4a;
+      padding: 6px 13px;
       border-radius: 30px;
-      padding: 7px 16px;
       font-size: 13px;
-      margin-bottom: 22px;
+      font-weight: bold;
+      margin-bottom: 17px;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 6vw, 54px);
-      line-height: 1.35;
-      max-width: 750px;
-      margin: auto;
-      font-weight: 700;
+      font-size: clamp(32px, 6vw, 52px);
+      line-height: 1.2;
+      margin-bottom: 17px;
+      color: #18352a;
     }
 
-    .hero h1 span { color: var(--green); }
+    .hero h1 span {
+      color: #176b4a;
+    }
 
     .hero p {
-      color: var(--muted);
-      margin: 17px auto 30px;
-      max-width: 550px;
-      font-size: 17px;
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: #5c6e63;
+      font-size: 16px;
     }
 
+    /* Search */
+
     .search-box {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 7px;
       display: flex;
-      max-width: 620px;
+      max-width: 650px;
       margin: auto;
-      box-shadow: 0 8px 30px rgba(20,50,30,.06);
+      background: white;
+      border: 1px solid #dce5dc;
+      border-radius: 12px;
+      padding: 6px;
+      gap: 6px;
+      box-shadow: 0 5px 20px rgba(24, 53, 42, 0.06);
     }
 
     .search-box input {
@@ -129,415 +126,586 @@
       outline: none;
       padding: 12px;
       background: transparent;
-      color: var(--dark);
-      font-size: 15px;
+      color: #18352a;
     }
 
     .search-box button {
-      background: var(--green);
-      color: white;
       border: none;
-      border-radius: 9px;
-      padding: 0 22px;
+      background: #176b4a;
+      color: white;
+      padding: 11px 19px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
     }
 
-    section { padding: 42px 0; }
+    .search-box button:hover {
+      background: #10583c;
+    }
+
+    #clearSearch {
+      background: #e8f2eb;
+      color: #176b4a;
+      padding: 0 13px;
+      display: none;
+    }
+
+    #clearSearch:hover {
+      background: #d6e9dc;
+    }
+
+    #searchSuggestions {
+      display: none;
+      max-width: 650px;
+      margin: 8px auto 0;
+      background: white;
+      border: 1px solid #e6eae3;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: left;
+      box-shadow: 0 5px 15px rgba(24, 53, 42, 0.05);
+    }
+
+    .suggestion-item {
+      display: block;
+      width: 100%;
+      padding: 12px 16px;
+      background: white;
+      border: none;
+      border-bottom: 1px solid #e6eae3;
+      text-align: left;
+      color: #18352a;
+      cursor: pointer;
+    }
+
+    .suggestion-item:last-child {
+      border-bottom: none;
+    }
+
+    .suggestion-item:hover {
+      background: #e8f2eb;
+    }
+
+    /* Categories */
+
+    .categories {
+      padding: 35px 0 15px;
+    }
 
     .section-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      text-align: center;
       margin-bottom: 22px;
     }
 
-    .section-heading h2 { font-size: 25px; }
-
-    .section-heading p {
-      color: var(--muted);
-      font-size: 13px;
+    .section-heading h2 {
+      font-size: 27px;
+      margin-bottom: 5px;
     }
 
-    .categories {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+    .section-heading p {
+      color: #758278;
+      font-size: 14px;
+    }
+
+    .category-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .category {
+      border: 1px solid #dce5dc;
       background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 23px 16px;
-      text-align: left;
-      transition: .2s;
+      color: #426052;
+      padding: 9px 17px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
     }
 
-    .category:hover, .category.active {
-      border-color: var(--green);
-      transform: translateY(-3px);
-      background: #f0f6f0;
+    .category:hover,
+    .category.active {
+      border-color: #176b4a;
+      background: #e8f2eb;
+      color: #176b4a;
     }
 
-    .category .emoji {
-      font-size: 27px;
-      display: block;
-      margin-bottom: 12px;
-    }
+    /* Guides */
 
-    .category h3 { font-size: 17px; }
-
-    .category p {
-      color: var(--muted);
-      font-size: 12px;
-      margin-top: 4px;
+    #guides {
+      padding: 35px 0 65px;
     }
 
     .guides {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 17px;
+      gap: 18px;
     }
 
-    .guide {
-      background: white;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 22px;
+    .guide-card {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      background: white;
+      border: 1px solid #e6eae3;
+      border-radius: 13px;
+      padding: 22px;
+      min-height: 190px;
+      transition: 0.2s;
     }
 
-    .guide-tag {
+    .guide-card:hover {
+      transform: translateY(-4px);
+      border-color: #b8d5c1;
+      box-shadow: 0 8px 22px rgba(24, 53, 42, 0.07);
+    }
+
+    .guide-category {
+      color: #176b4a;
       background: #e8f2eb;
-      color: var(--green);
+      display: inline-block;
       width: fit-content;
       padding: 4px 10px;
       border-radius: 20px;
       font-size: 12px;
+      margin-bottom: 13px;
     }
 
-    .guide h3 { font-size: 19px; }
+    .guide-card h3 {
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
 
-    .guide p {
-      color: var(--muted);
+    .guide-card p {
+      color: #718077;
       font-size: 14px;
+      margin-bottom: 18px;
     }
 
-    .guide button {
-      border: none;
-      background: none;
-      color: var(--green);
-      text-align: left;
-      font-weight: 600;
+    .guide-link {
+      color: #176b4a;
+      font-weight: bold;
+      font-size: 14px;
       margin-top: auto;
-      padding-top: 8px;
+    }
+
+    .empty-message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 35px 15px;
+      background: white;
+      border: 1px solid #e6eae3;
+      border-radius: 12px;
+      color: #68776e;
     }
 
     .demo-note {
-      margin-top: 22px;
-      padding: 13px 16px;
-      background: #fff8e8;
-      border: 1px solid #f0e3bf;
-      border-radius: 10px;
-      color: #755b20;
+      margin-top: 25px;
+      padding: 14px;
+      background: #fff8e9;
+      border: 1px solid #f1e2bd;
+      border-radius: 9px;
+      color: #80652d;
       font-size: 13px;
-    }
-
-    .empty {
-      display: none;
-      padding: 35px;
       text-align: center;
-      color: var(--muted);
-      grid-column: 1 / -1;
     }
 
-    .cta {
-      background: #eaf2eb;
-      border-radius: 18px;
-      padding: 35px;
-      text-align: center;
-      margin: 40px auto;
-    }
-
-    .cta h2 { font-size: 24px; }
-
-    .cta p {
-      color: var(--muted);
-      margin: 8px 0 18px;
-    }
-
-    .cta button {
-      border: none;
-      background: var(--green);
-      color: white;
-      padding: 11px 23px;
-      border-radius: 8px;
-    }
+    /* Footer */
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      color: var(--muted);
+      background: #18352a;
+      color: #d5e3d9;
+      padding: 30px 0;
+      text-align: center;
+    }
+
+    footer .footer-logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 8px;
+    }
+
+    footer p {
       font-size: 13px;
+      color: #b4c9bb;
     }
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
+    /* Mobile */
+
+    @media (max-width: 750px) {
+      .guides {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        padding: 55px 12px 42px;
+      }
     }
 
-    @media(max-width: 700px) {
-      .nav-links { gap: 12px; }
-      .nav-links a { font-size: 12px; }
-      .hero { padding: 60px 0 40px; }
-      .categories { grid-template-columns: repeat(2, 1fr); }
-      .guides { grid-template-columns: 1fr; }
-      .section-heading h2 { font-size: 21px; }
-    }
+    @media (max-width: 520px) {
+      .guides {
+        grid-template-columns: 1fr;
+      }
 
-    @media(max-width: 380px) {
-      .nav-links a:nth-child(2) { display: none; }
-      .search-box button { padding: 0 12px; }
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .search-box button {
+        padding: 10px 13px;
+      }
+
+      .nav-text {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-<header>
-  <div class="container">
-    <nav>
-      <a class="logo" href="#">Lagbe<span> Ki?</span></a>
-      <div class="nav-links">
-        <a href="#categories">বিভাগ</a>
-        <a href="#guides">গাইড</a>
-        <a href="#about">আমাদের সম্পর্কে</a>
-      </div>
-    </nav>
-  </div>
-</header>
+  <!-- Header -->
 
-<main>
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">LAGBE KI<span>?</span></a>
+      <div class="nav-text">Find what you need, simply.</div>
+    </div>
+  </header>
 
-  <div class="container">
-    <section class="hero">
-      <span class="eyebrow">বাংলাদেশের জন্য তৈরি 🇧🇩</span>
+  <!-- Hero -->
 
-      <h1>
-        যা জানতে চান,<br>
-        <span>এখান থেকেই শুরু করুন।</span>
-      </h1>
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-label">A useful place for everyday needs</div>
+
+      <h1>কী লাগবে আপনার?<br><span>Find it here.</span></h1>
 
       <p>
-        শিক্ষা, সুযোগ ও প্রয়োজনীয় তথ্য —
-        সবকিছু খুঁজুন একটি সহজ প্ল্যাটফর্মে।
+        প্রয়োজনীয় তথ্য, দরকারি গাইড ও গুরুত্বপূর্ণ রিসোর্স
+        খুঁজে নিন এক জায়গায়।
       </p>
 
-      
-<div class="search-box">
-  <input
-    id="searchInput"
-    type="search"
-    placeholder="কী খুঁজছেন? যেমন: বিশ্ববিদ্যালয় ভর্তি"
-    aria-label="Search guides"
-    autocomplete="off"
-  >
+      <form class="search-box" id="searchForm">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="কী খুঁজছেন? যেমন: বিশ্ববিদ্যালয় ভর্তি"
+          aria-label="Search guides"
+          autocomplete="off"
+        >
 
-  <button
-    type="button"
-    id="clearSearch"
-    aria-label="Clear search"
-    style="display:none;background:#e8f2eb;color:#176b4a;padding:0 14px"
-  >✕</button>
+        <button
+          type="button"
+          id="clearSearch"
+          aria-label="Clear search"
+        >✕</button>
 
-  <button type="button" onclick="searchGuides()">
-    খুঁজুন →
-  </button>
-</div>
+        <button type="submit">খুঁজুন →</button>
+      </form>
 
-<div id="searchSuggestions" style="display:none"></div>
+      <div id="searchSuggestions"></div>
 
+    </div>
+  </section>
 
-      <div class="categories">
+  <!-- Categories -->
+
+  <section class="categories">
+    <div class="container">
+
+      <div class="section-heading">
+        <h2>Browse by category</h2>
+        <p>আপনার প্রয়োজন অনুযায়ী বিষয় বেছে নিন</p>
+      </div>
+
+      <div class="category-list">
+
+        <button class="category active" data-category="all">
+          সবগুলো
+        </button>
+
         <button class="category" data-category="education">
-          <span class="emoji">🎓</span>
-          <h3>Education</h3>
-          <p>শিক্ষা ও ভর্তি</p>
+          শিক্ষা
         </button>
 
         <button class="category" data-category="jobs">
-          <span class="emoji">💼</span>
-          <h3>Jobs</h3>
-          <p>চাকরি ও ক্যারিয়ার</p>
+          চাকরি
         </button>
 
         <button class="category" data-category="documents">
-          <span class="emoji">📄</span>
-          <h3>Documents</h3>
-          <p>কাগজপত্র ও প্রক্রিয়া</p>
+          প্রয়োজনীয় ডকুমেন্ট
         </button>
 
         <button class="category" data-category="opportunities">
-          <span class="emoji">🌍</span>
-          <h3>Opportunities</h3>
-          <p>বৃত্তি ও সুযোগ</p>
+          সুযোগ ও বৃত্তি
         </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides -->
+
+  <main>
+    <section id="guides">
+      <div class="container">
+
+        <div class="section-heading">
+          <h2>Explore useful guides</h2>
+          <p id="resultCount">গাইড লোড হচ্ছে...</p>
+        </div>
+
+        <div class="guides" id="guideContainer"></div>
+
+        <div class="demo-note">
+          ⚠️ এই গাইডগুলো ডেমো কনটেন্ট।
+          যাচাই না হওয়া পর্যন্ত এগুলোকে সরকারি নির্দেশনা হিসেবে ব্যবহার করবেন না।
+        </div>
+
       </div>
     </section>
+  </main>
 
-    
-<section id="guides">
-  <div class="section-heading">
-    <h2>Explore useful guides</h2>
-    <p id="resultCount">গাইড লোড হচ্ছে...</p>
-  </div>
+  <!-- Footer -->
 
-  <div class="guides" id="guideContainer"></div>
+  <footer>
+    <div class="container">
+      <div class="footer-logo">LAGBE KI?</div>
+      <p>Making useful information easier to find.</p>
+      <p style="margin-top: 10px;">© 2026 LAGBE KI? — Built for Bangladesh.</p>
+    </div>
+  </footer>
 
-  <div class="demo-note">
-    ⚠️ এই গাইডগুলো ডেমো কনটেন্ট।
-    যাচাই না হওয়া পর্যন্ত এগুলোকে
-    সরকারি নির্দেশনা হিসেবে ব্যবহার করবেন না।
-  </div>
-</section>
+  <!-- Guide database -->
 
-    
-<section class="cta" id="about">
-      <h2>আপনার কী জানা প্রয়োজন?</h2>
-      <p>আপনার প্রয়োজনীয় তথ্য খুঁজে পেতে আমাদের সাহায্য করুন।</p>
-      <button onclick="suggestGuide()">একটি বিষয় প্রস্তাব করুন</button>
-    </section>
-  </div>
+  <script src="guides.js"></script>
 
-</main>
+  <!-- Main JavaScript -->
 
-<footer>
-  <div class="container footer-inner">
-    <strong>Lagbe Ki? © 2026</strong>
-    <span>Built for Bangladesh 🇧🇩</span>
-  </div>
-</footer>
+  <script>
+    const guideContainer = document.getElementById("guideContainer");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearch = document.getElementById("clearSearch");
+    const suggestionsBox = document.getElementById("searchSuggestions");
+    const resultCount = document.getElementById("resultCount");
+    const searchForm = document.getElementById("searchForm");
 
+    let activeCategory = "all";
 
-<script src="guides.js"></script>
+    function normalize(value) {
+      return String(value || "")
+        .toLocaleLowerCase()
+        .normalize("NFC")
+        .replace(/[^\p{L}\p{N}\s]/gu, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
 
-<script>
-const guides = window.LAGBE_GUIDES || [];
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        const entities = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        };
 
-const searchInput = document.getElementById("searchInput");
-const container = document.getElementById("guideContainer");
-const resultCount = document.getElementById("resultCount");
-const categories = document.querySelectorAll(".category");
+        return entities[char];
+      });
+    }
 
-let activeCategory = "all";
+    function getGuides() {
+      if (!Array.isArray(window.LAGBE_GUIDES)) {
+        return [];
+      }
 
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
+      return window.LAGBE_GUIDES;
+    }
 
-function renderGuides() {
-  const query = searchInput.value.trim().toLowerCase();
+    function getFilteredGuides(query = "") {
+      const guides = getGuides();
+      const normalizedQuery = normalize(query);
 
-  const filtered = guides.filter(guide => {
-    const matchesCategory =
-      activeCategory === "all" ||
-      guide.category === activeCategory;
+      return guides.filter(function(guide) {
+        const matchesCategory =
+          activeCategory === "all" ||
+          guide.category === activeCategory;
 
-    const searchable = [
-      guide.title,
-      guide.description,
-      guide.categoryName,
-      guide.keywords
-    ].join(" ").toLowerCase();
+        const searchableText = normalize([
+          guide.title,
+          guide.description,
+          guide.categoryName,
+          ...(Array.isArray(guide.keywords) ? guide.keywords : [])
+        ].join(" "));
 
-    return matchesCategory && searchable.includes(query);
-  });
+        const matchesSearch =
+          !normalizedQuery ||
+          searchableText.includes(normalizedQuery);
 
-  resultCount.textContent =
-    filtered.length + "টি গাইড পাওয়া গেছে";
+        return matchesCategory && matchesSearch;
+      });
+    }
 
-  if (filtered.length === 0) {
-    container.innerHTML = `
-      <div class="empty" style="display:block">
-        <h3>কোনো গাইড পাওয়া যায়নি।</h3>
-        <p>অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন।</p>
-      </div>
-    `;
-    return;
-  }
+    function showGuide(id) {
+      window.location.href =
+        "guide.html?id=" + encodeURIComponent(id);
+    }
 
-  container.innerHTML = filtered.map(guide => `
-    <article class="guide">
-      <span class="guide-tag">
-        ${escapeHTML(guide.categoryName)}
-      </span>
-      <h3>${escapeHTML(guide.title)}</h3>
-      <p>${escapeHTML(guide.description)}</p>
-      <button onclick="showGuide('${escapeHTML(guide.id)}')">
-        বিস্তারিত জানুন →
-      </button>
-    </article>
-  `).join("");
-}
+    function renderGuides() {
+      const query = searchInput.value;
+      const filteredGuides = getFilteredGuides(query);
 
-function showGuide(id) {
-  window.location.href =
-    "guide.html?id=" + encodeURIComponent(id);
-}
+      resultCount.textContent =
+        filteredGuides.length + "টি গাইড পাওয়া গেছে";
 
-searchInput.addEventListener("input", renderGuides);
+      if (filteredGuides.length === 0) {
+        guideContainer.innerHTML = `
+          <div class="empty-message">
+            <h3>কোনো গাইড পাওয়া যায়নি!</h3>
+            <p>অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন।</p>
+          </div>
+        `;
 
-categories.forEach(button => {
-  button.addEventListener("click", () => {
-    activeCategory = button.dataset.category;
+        return;
+      }
 
-    categories.forEach(item => {
-      item.classList.toggle("active", item === button);
+      guideContainer.innerHTML = filteredGuides.map(function(guide) {
+        return `
+          <article class="guide-card">
+            <span class="guide-category">
+              ${escapeHTML(guide.categoryName || "General")}
+            </span>
+
+            <h3>${escapeHTML(guide.title)}</h3>
+
+            <p>${escapeHTML(guide.description)}</p>
+
+            <a
+              class="guide-link"
+              href="guide.html?id=${encodeURIComponent(guide.id)}"
+            >
+              বিস্তারিত জানুন →
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderSuggestions() {
+      const query = normalize(searchInput.value);
+
+      if (!query) {
+        suggestionsBox.style.display = "none";
+        suggestionsBox.innerHTML = "";
+        return;
+      }
+
+      const matches = getGuides().filter(function(guide) {
+        const searchableText = normalize([
+          guide.title,
+          ...(Array.isArray(guide.keywords) ? guide.keywords : [])
+        ].join(" "));
+
+        return searchableText.includes(query);
+      }).slice(0, 5);
+
+      if (matches.length === 0) {
+        suggestionsBox.style.display = "none";
+        suggestionsBox.innerHTML = "";
+        return;
+      }
+
+      suggestionsBox.innerHTML = matches.map(function(guide) {
+        return `
+          <button
+            type="button"
+            class="suggestion-item"
+            data-guide-id="${escapeHTML(guide.id)}"
+          >
+            ${escapeHTML(guide.title)}
+          </button>
+        `;
+      }).join("");
+
+      suggestionsBox.style.display = "block";
+
+      suggestionsBox.querySelectorAll(".suggestion-item")
+        .forEach(function(button) {
+          button.addEventListener("click", function() {
+            showGuide(button.dataset.guideId);
+          });
+        });
+    }
+
+    function searchGuides() {
+      activeCategory = "all";
+
+      document.querySelectorAll(".category").forEach(function(button) {
+        button.classList.toggle(
+          "active",
+          button.dataset.category === "all"
+        );
+      });
+
+      renderGuides();
+      suggestionsBox.style.display = "none";
+    }
+
+    function updateSearch() {
+      clearSearch.style.display =
+        searchInput.value ? "block" : "none";
+
+      renderGuides();
+      renderSuggestions();
+    }
+
+    searchInput.addEventListener("input", updateSearch);
+
+    clearSearch.addEventListener("click", function() {
+      searchInput.value = "";
+      updateSearch();
+      searchInput.focus();
     });
 
-    renderGuides();
-
-    document.getElementById("guides").scrollIntoView({
-      behavior: "smooth"
+    searchForm.addEventListener("submit", function(event) {
+      event.preventDefault();
+      searchGuides();
+      suggestionsBox.style.display = "none";
     });
-  });
-});
 
-function searchGuides() {
-  activeCategory = "all";
+    document.querySelectorAll(".category").forEach(function(button) {
+      button.addEventListener("click", function() {
+        activeCategory = button.dataset.category;
 
-  categories.forEach(button =>
-    button.classList.remove("active")
-  );
+        document.querySelectorAll(".category").forEach(function(item) {
+          item.classList.remove("active");
+        });
 
-  renderGuides();
+        button.classList.add("active");
 
-  document.getElementById("guides").scrollIntoView({
-    behavior: "smooth"
-  });
-}
+        renderGuides();
+        suggestionsBox.style.display = "none";
+      });
+    });
 
-function suggestGuide() {
-  const subject = prompt("আপনি কোন বিষয়ে তথ্য চান?");
+    // Initial page load
 
-  if (subject && subject.trim()) {
-    alert("ধন্যবাদ! আপনার প্রস্তাব: " + subject);
-  }
-}
-
-renderGuides();
-</script>
-
+    if (getGuides().length === 0) {
+      resultCount.textContent = "গাইড লোড করা যায়নি।";
+      guideContainer.innerHTML = `
+        <div class="empty-message">
+          <h3>গাইড লোড করা যায়নি!</h3>
+          <p>guides.js ফাইলটি ঠিকভাবে যুক্ত আছে কি না পরীক্ষা করুন।</p>
+        </div>
+      `;
+    } else {
+      renderGuides();
+    }
+  </script>
 
 </body>
-</html>
+                                               </html>
