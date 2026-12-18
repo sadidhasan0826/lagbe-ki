@@ -387,7 +387,7 @@
         <p id="resultCount">৬টি গাইড</p>
       </div>
 
-      <div class="guides" id="guideContainer">
+      <div class="guides" id="guideContainer"></div>
 
         <article class="guide" data-category="education">
           <span class="guide-tag">Education</span>
@@ -474,81 +474,122 @@
   </div>
 </footer>
 
+
+<script src="guides.js"></script>
+
 <script>
-  const searchInput = document.getElementById("searchInput");
-  const guides = [...document.querySelectorAll(".guide")];
-  const categories = document.querySelectorAll(".category");
-  const emptyMessage = document.getElementById("emptyMessage");
-  const resultCount = document.getElementById("resultCount");
+const guides = window.LAGBE_GUIDES || [];
 
-  let activeCategory = "all";
+const searchInput = document.getElementById("searchInput");
+const container = document.getElementById("guideContainer");
+const resultCount = document.getElementById("resultCount");
+const categories = document.querySelectorAll(".category");
 
-  function filterGuides() {
-    const query = searchInput.value.trim().toLowerCase();
-    let visible = 0;
+let activeCategory = "all";
 
-    guides.forEach(guide => {
-      const matchesText = guide.innerText.toLowerCase().includes(query);
-      const matchesCategory =
-        activeCategory === "all" ||
-        guide.dataset.category === activeCategory;
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-      const show = matchesText && matchesCategory;
+function renderGuides() {
+  const query = searchInput.value.trim().toLowerCase();
 
-      guide.style.display = show ? "flex" : "none";
+  const filtered = guides.filter(guide => {
+    const matchesCategory =
+      activeCategory === "all" ||
+      guide.category === activeCategory;
 
-      if (show) visible++;
-    });
+    const searchable = [
+      guide.title,
+      guide.description,
+      guide.categoryName,
+      guide.keywords
+    ].join(" ").toLowerCase();
 
-    emptyMessage.style.display = visible ? "none" : "block";
-    resultCount.textContent = visible + "টি গাইড পাওয়া গেছে";
+    return matchesCategory && searchable.includes(query);
+  });
+
+  resultCount.textContent =
+    filtered.length + "টি গাইড পাওয়া গেছে";
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty" style="display:block">
+        <h3>কোনো গাইড পাওয়া যায়নি।</h3>
+        <p>অন্য কোনো শব্দ দিয়ে খুঁজে দেখুন।</p>
+      </div>
+    `;
+    return;
   }
 
-  function searchGuides() {
-    activeCategory = "all";
+  container.innerHTML = filtered.map(guide => `
+    <article class="guide">
+      <span class="guide-tag">
+        ${escapeHTML(guide.categoryName)}
+      </span>
+      <h3>${escapeHTML(guide.title)}</h3>
+      <p>${escapeHTML(guide.description)}</p>
+      <button onclick="showGuide('${escapeHTML(guide.id)}')">
+        বিস্তারিত জানুন →
+      </button>
+    </article>
+  `).join("");
+}
 
-    categories.forEach(button =>
-      button.classList.remove("active")
-    );
+function showGuide(id) {
+  window.location.href =
+    "guide.html?id=" + encodeURIComponent(id);
+}
 
-    filterGuides();
+searchInput.addEventListener("input", renderGuides);
+
+categories.forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category;
+
+    categories.forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderGuides();
 
     document.getElementById("guides").scrollIntoView({
       behavior: "smooth"
     });
-  }
-
-  searchInput.addEventListener("input", filterGuides);
-
-  categories.forEach(button => {
-    button.addEventListener("click", () => {
-      activeCategory = button.dataset.category;
-
-      categories.forEach(item =>
-        item.classList.toggle("active", item === button)
-      );
-
-      filterGuides();
-
-      document.getElementById("guides").scrollIntoView({
-        behavior: "smooth"
-      });
-    });
   });
+});
 
-  function showGuide(title) {
-  window.location.href =
-    "guide.html?title=" + encodeURIComponent(title);
+function searchGuides() {
+  activeCategory = "all";
+
+  categories.forEach(button =>
+    button.classList.remove("active")
+  );
+
+  renderGuides();
+
+  document.getElementById("guides").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-  function suggestGuide() {
-    const subject = prompt("আপনি কোন বিষয়ে তথ্য চান?");
+function suggestGuide() {
+  const subject = prompt("আপনি কোন বিষয়ে তথ্য চান?");
 
-    if (subject && subject.trim()) {
-      alert("ধন্যবাদ! আপনার প্রস্তাব: " + subject);
-    }
+  if (subject && subject.trim()) {
+    alert("ধন্যবাদ! আপনার প্রস্তাব: " + subject);
   }
+}
+
+renderGuides();
 </script>
+
 
 </body>
 </html>
