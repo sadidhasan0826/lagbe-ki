@@ -337,22 +337,30 @@
         সবকিছু খুঁজুন একটি সহজ প্ল্যাটফর্মে।
       </p>
 
-      <div class="search-box">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="কী খুঁজছেন? যেমন: বিশ্ববিদ্যালয় ভর্তি"
-          aria-label="Search guides"
-        >
-        <button onclick="searchGuides()">খুঁজুন →</button>
-      </div>
-    </section>
+      
+<div class="search-box">
+  <input
+    id="searchInput"
+    type="search"
+    placeholder="কী খুঁজছেন? যেমন: বিশ্ববিদ্যালয় ভর্তি"
+    aria-label="Search guides"
+    autocomplete="off"
+  >
 
-    <section id="categories">
-      <div class="section-heading">
-        <h2>কী জানতে চান?</h2>
-        <p>আপনার প্রয়োজনীয় বিভাগ বেছে নিন</p>
-      </div>
+  <button
+    type="button"
+    id="clearSearch"
+    aria-label="Clear search"
+    style="display:none;background:#e8f2eb;color:#176b4a;padding:0 14px"
+  >✕</button>
+
+  <button type="button" onclick="searchGuides()">
+    খুঁজুন →
+  </button>
+</div>
+
+<div id="searchSuggestions" style="display:none"></div>
+
 
       <div class="categories">
         <button class="category" data-category="education">
