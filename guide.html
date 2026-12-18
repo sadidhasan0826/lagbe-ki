@@ -99,7 +99,19 @@
       color: #176b4a;
     }
 
-    .description {
+    .trust-box.review {
+  background: #eef3ff;
+  border-color: #cbd8f5;
+  color: #34558c;
+}
+
+.trust-box.unverified {
+  background: #fff8e9;
+  border-color: #f1e2bd;
+  color: #80652d;
+}
+
+.description {
       color: #65756b;
       margin-bottom: 25px;
     }
@@ -308,7 +320,7 @@ const statusDescription = currentStatus.description;
 
         <h1>${escapeHTML(guide.title)}</h1>
 
-        <div class="trust-box ${isVerified ? "verified" : ""}">
+        <div class="trust-box ${currentStatus.className}">
           <strong>${statusText}</strong>
           <span>${statusDescription}</span>
           <small>
