@@ -263,15 +263,33 @@
       return;
     }
 
-    const isVerified = guide.verificationStatus === "verified";
+    const status = guide.verificationStatus || "not-verified";
 
-    const statusText = isVerified
-      ? "✓ Verified information"
-      : "⚠ Not yet verified";
+const statusConfig = {
+  verified: {
+    text: "✓ Verified information",
+    description: "এই গাইডের তথ্য নির্ভরযোগ্য উৎসের সঙ্গে যাচাই করা হয়েছে।",
+    className: "verified"
+  },
 
-    const statusDescription = isVerified
-      ? "এই গাইডের তথ্য পর্যালোচনা করে যাচাই করা হয়েছে।"
-      : "এই গাইডের তথ্য এখনো সম্পূর্ণভাবে যাচাই করা হয়নি। প্রয়োজনীয় সিদ্ধান্তের আগে নির্ভরযোগ্য উৎস পরীক্ষা করুন।";
+  "under-review": {
+    text: "◷ Under review",
+    description: "এই গাইডের তথ্য বর্তমানে যাচাই করা হচ্ছে।",
+    className: "review"
+  },
+
+  "not-verified": {
+    text: "⚠ Not yet verified",
+    description: "এই গাইডের তথ্য এখনো যাচাই করা হয়নি। প্রয়োজনীয় সিদ্ধান্তের আগে নির্ভরযোগ্য উৎস পরীক্ষা করুন।",
+    className: "unverified"
+  }
+};
+
+const currentStatus =
+  statusConfig[status] || statusConfig["not-verified"];
+
+const statusText = currentStatus.text;
+const statusDescription = currentStatus.description;
 
     const source = safeURL(guide.source);
 
